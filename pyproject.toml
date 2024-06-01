@@ -1,0 +1,21 @@
+[project]
+name = "chessai"
+version = "0.1.0"
+description = "A didactic chess engine with alpha-beta search, quiescence, and UCI."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Jay Yala" }
+]
+dependencies = [
+  "python-chess>=1.999"
+]
+
+[project.scripts]
+chessai = "chessai.cli:main"
+chessai-uci = "chessai.uci:main"
+
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
