@@ -259,6 +259,7 @@ class Engine:
         moves = list(board.legal_moves)
         moves = self._order_moves(board, moves, hash_move)
 
+        orig_alpha = alpha
         for move in moves:
             board.push(move)
             val = -self._alphabeta(board, depth - 1, -beta, -alpha, deadline)
@@ -273,7 +274,7 @@ class Engine:
 
         # Store in TT
         flag = TT_EXACT
-        if best_val <= alpha:
+        if best_val <= orig_alpha:
             flag = TT_ALPHA
         elif best_val >= beta:
             flag = TT_BETA
@@ -325,4 +326,3 @@ class Engine:
     def _tt_move(self, board: chess.Board) -> Optional[chess.Move]:
         entry = self.tt.get(board.transposition_key())
         return entry[3] if entry else None
-
