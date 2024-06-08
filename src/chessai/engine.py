@@ -311,17 +311,22 @@ class Engine:
     def _order_moves(
         self, board: chess.Board, moves: list[chess.Move], hash_move: Optional[chess.Move]
     ) -> list[chess.Move]:
-        captures, quiets = [], []
-        for m in moves:
+        def score(m: chess.Move) -> int:
             if m == hash_move:
-                # hash move first
-                captures.insert(0, m) if board.is_capture(m) else quiets.insert(0, m)
-            elif board.is_capture(m):
-                captures.append(m)
-            else:
-                quiets.append(m)
-        captures.sort(key=lambda m: mvv_lva(board, m), reverse=True)
-        return captures + quiets
+                return 1_000_000
+            s = 0
+            if board.is_capture(m):
+                s += 100_000 + mvv_lva(board, m)
+            if m.promotion:
+                s += 50_000 + (PIECE_VALUES.get(m.promotion, 0))
+            try:
+                if board.gives_check(m):
+                    s += 10_000
+            except Exception:
+                pass
+            return s
+
+        return sorted(moves, key=score, reverse=True)
 
     def _tt_move(self, board: chess.Board) -> Optional[chess.Move]:
         entry = self.tt.get(board.transposition_key())
