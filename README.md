@@ -29,6 +29,13 @@ How It Works
 3) Search: Depth‑limited alpha‑beta with transposition table and move ordering; quiescence search stabilizes leaf evaluations.
 4) Time Management: Iterative deepening to return the best move seen so far under a soft time limit.
 
+Architecture at a Glance
+- Core search and eval live in a single, readable module.
+- Integration surfaces:
+  - Terminal: `src/chessai/cli.py`
+  - UCI protocol: `src/chessai/uci.py`
+  - Tests and scripts live outside the package directory.
+
 Key Files
 - Engine: `src/chessai/engine.py`
 - CLI: `src/chessai/cli.py`
@@ -86,4 +93,3 @@ FAQ
 - “Why use python‑chess?” Faster iteration and guaranteed rules correctness; time goes into the AI.
 - “Will it beat top engines?” No. It’s intentionally didactic but still plays a decent casual game.
 - “Can I extend it?” Yes — see Roadmap for ideas; engine is easy to modify.
-
