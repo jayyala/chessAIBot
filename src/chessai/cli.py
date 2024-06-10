@@ -52,6 +52,16 @@ def main(argv: list[str] | None = None) -> int:
             if user in {"quit", "exit"}:
                 print("Goodbye!")
                 return 0
+            if user == "undo":
+                if board.move_stack:
+                    board.pop()
+                    print("Undid last move.\n", board)
+                else:
+                    print("No moves to undo.")
+                continue
+            if user == "board":
+                print(board)
+                continue
             move = parse_move(board, user)
             if move not in board.legal_moves:
                 print("Illegal move. Try again.")
@@ -70,4 +80,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
